@@ -23,6 +23,10 @@
     return body;
   }
 
+  function isSuccess(data) {
+    return data && (data.success === true || data.success === "true");
+  }
+
   document.querySelectorAll(".form-contato").forEach(function (form) {
     form.addEventListener("submit", function (event) {
       event.preventDefault();
@@ -60,18 +64,38 @@
         body: JSON.stringify(payload(form))
       })
         .then(function (response) {
-          return response.json().then(function (data) {
-            return { ok: response.ok, data: data };
+          return response.json().catch(function () {
+            return {};
           });
         })
-        .then(function (result) {
-          if (!result.ok) throw new Error("Falha no envio");
+        .then(function (data) {
+          if (isSuccess(data)) {
+            setStatus(
+              form,
+              "Recebemos sua mensagem. Em breve retornamos o contato.",
+              "ok"
+            );
+            form.reset();
+            return;
+          }
+
+          var msg = (data && data.message) || "";
+          if (/activation|activate|actived|confirm/i.test(msg)) {
+            setStatus(
+              form,
+              "Quase lá: abra o e-mail contato@vinkuloconsultoria.com (também Spam) e clique em Activate Form. Depois envie de novo.",
+              "erro"
+            );
+            return;
+          }
+
           setStatus(
             form,
-            "Recebemos sua mensagem. Em breve retornamos o contato.",
-            "ok"
+            msg
+              ? msg
+              : "Não foi possível enviar agora. Tente de novo ou fale pelo WhatsApp.",
+            "erro"
           );
-          form.reset();
         })
         .catch(function () {
           setStatus(
