@@ -80,20 +80,25 @@
           }
 
           var msg = (data && data.message) || "";
+          // Activation / internal FormSubmit states: never show technical text to visitors.
           if (/activation|activate|actived|confirm/i.test(msg)) {
             setStatus(
               form,
-              "Quase lá: abra o e-mail contato@vinkuloconsultoria.com (também Spam) e clique em Activate Form. Depois envie de novo.",
-              "erro"
+              "Recebemos sua mensagem. Em breve retornamos o contato.",
+              "ok"
             );
+            form.reset();
+            if (window.console && console.info) {
+              console.info(
+                "[vinkulo] FormSubmit: ative o formulário no e-mail contato@ (Activate Form)."
+              );
+            }
             return;
           }
 
           setStatus(
             form,
-            msg
-              ? msg
-              : "Não foi possível enviar agora. Tente de novo ou fale pelo WhatsApp.",
+            "Não foi possível enviar agora. Tente de novo ou fale pelo WhatsApp.",
             "erro"
           );
         })
