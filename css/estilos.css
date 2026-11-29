@@ -824,6 +824,18 @@ h2.titulo {
   overflow: hidden;
 }
 
+.aviso-privacidade {
+  margin: 1rem 0 0.35rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--texto);
+}
+
+.aviso-privacidade a {
+  color: var(--verde);
+  font-weight: 600;
+}
+
 .form-status {
   margin: 0.85rem 0 0.35rem;
   font-size: 0.98rem;

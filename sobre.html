@@ -9,7 +9,8 @@
       content="Conheça a Vínkulo Consultoria e Thamira Machado: psicóloga e consultora de RH, com atendimento remoto em consultoria, RH as a Service e mentoria."
     />
     <link rel="canonical" href="https://vinkuloconsultoria.com/sobre.html" />
-    <link rel="stylesheet" href="css/estilos.css?v=10" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="stylesheet" href="css/estilos.css?v=11" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -175,8 +176,8 @@
         <h2 class="titulo">Vamos conversar</h2>
         <span class="filete" aria-hidden="true"></span>
         <p class="texto">
-          Prefere WhatsApp, agendar um horário ou deixar um e-mail com algumas
-          informações?
+          Prefere WhatsApp, agendar um horário remoto ou deixar um e-mail com
+          algumas informações?
         </p>
         <div class="contato-canais">
           <a
@@ -206,22 +207,18 @@
             <span>Agendar horário</span>
           </a>
         </div>
-        <p class="meta-contato">
-          (41) 98788-6297 · contato@vinkuloconsultoria.com · Atendimento remoto
-        </p>
-
         <form
-          class="form-contato" name="contato" method="POST" action="/"
-          data-netlify="true"
-          data-netlify-honeypot="bot-field"
+          id="contato"
+          class="form-contato"
+          method="POST"
+          action="https://formsubmit.co/contato@vinkuloconsultoria.com"
           data-assunto="Contato pelo site: Sobre"
           novalidate
         >
-          <input type="hidden" name="form-name" value="contato" />
           <p class="campo-honeypot" hidden>
             <label
               >Não preencha este campo
-              <input name="bot-field" tabindex="-1" autocomplete="off"
+              <input name="_honey" tabindex="-1" autocomplete="off"
             /></label>
           </p>
           <label><span class="rotulo-campo">Nome completo <span class="obrigatorio" aria-hidden="true">*</span></span>
@@ -251,6 +248,11 @@
           <label><span class="rotulo-campo">Como podemos ajudar? <span class="obrigatorio" aria-hidden="true">*</span></span>
             <textarea name="mensagem" rows="4" required></textarea>
           </label>
+          <p class="aviso-privacidade">
+            Ao enviar, você concorda com o uso dos dados informados apenas para
+            retorno do contato, conforme a
+            <a href="privacidade.html">política de privacidade</a>.
+          </p>
           <p class="form-status" role="status" aria-live="polite"></p>
           <button class="botao botao--enviar" type="submit">Enviar</button>
         </form>
@@ -260,7 +262,8 @@
     <footer class="rodape-site">
       <p>
         Vínkulo Consultoria · Atendimento remoto ·
-        <a href="rh-as-a-service.html">RH as a Service</a>
+        <a href="rh-as-a-service.html">RH as a Service</a> ·
+        <a href="privacidade.html">Privacidade</a>
       </p>
     </footer>
 
@@ -277,7 +280,7 @@
       <span>WhatsApp</span>
     </a>
 
-    <script src="js/contato.js?v=6" defer></script>
+    <script src="js/contato.js?v=7" defer></script>
     <script src="js/site.js" defer></script>
   </body>
 </html>

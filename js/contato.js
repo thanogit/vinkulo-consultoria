@@ -1,5 +1,6 @@
 (function () {
   var DESTINO = "contato@vinkuloconsultoria.com";
+  var ORIGIN = "https://vinkuloconsultoria.com";
 
   function setStatus(form, message, type) {
     var status = form.querySelector(".form-status");
@@ -9,22 +10,38 @@
     if (type) status.classList.add("form-status--" + type);
   }
 
-  function payload(form) {
-    var data = new FormData(form);
-    var body = {
-      _subject: form.getAttribute("data-assunto") || "Contato pelo site",
-      _template: "table",
-      _captcha: "false"
-    };
-    data.forEach(function (value, key) {
-      if (key === "bot-field" || key === "form-name") return;
-      body[key] = value;
-    });
-    return body;
+  function ensureHidden(form, name, value) {
+    var input = form.querySelector('input[name="' + name + '"]');
+    if (!input) {
+      input = document.createElement("input");
+      input.type = "hidden";
+      input.name = name;
+      form.appendChild(input);
+    }
+    input.value = value;
   }
 
-  function isSuccess(data) {
-    return data && (data.success === true || data.success === "true");
+  function nextUrl() {
+    var path = location.pathname.replace(/\/+$/, "");
+    var file = path.split("/").pop() || "";
+    if (!file || file === "index.html") {
+      return ORIGIN + "/?enviado=1#contato";
+    }
+    return ORIGIN + "/" + file + "?enviado=1#contato";
+  }
+
+  if (/[?&]enviado=1(?:&|$)/.test(location.search)) {
+    document.querySelectorAll(".form-contato").forEach(function (form) {
+      setStatus(
+        form,
+        "Recebemos sua mensagem. Em breve retornamos o contato.",
+        "ok"
+      );
+    });
+    var bloco = document.querySelector("#contato, .bloco-contato");
+    if (bloco && typeof bloco.scrollIntoView === "function") {
+      bloco.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   }
 
   document.querySelectorAll(".form-contato").forEach(function (form) {
@@ -36,8 +53,10 @@
         return;
       }
 
-      var honeypot = form.querySelector('[name="bot-field"]');
-      if (honeypot && honeypot.value) {
+      var honey =
+        form.querySelector('[name="_honey"]') ||
+        form.querySelector('[name="bot-field"]');
+      if (honey && honey.value) {
         setStatus(
           form,
           "Recebemos sua mensagem. Em breve retornamos o contato.",
@@ -47,74 +66,24 @@
         return;
       }
 
+      form.action = "https://formsubmit.co/" + DESTINO;
+      form.method = "POST";
+      ensureHidden(
+        form,
+        "_subject",
+        form.getAttribute("data-assunto") || "Contato pelo site"
+      );
+      ensureHidden(form, "_template", "table");
+      ensureHidden(form, "_captcha", "true");
+      ensureHidden(form, "_next", nextUrl());
+
       var botao = form.querySelector('[type="submit"]');
-      var original = botao ? botao.textContent : "";
       if (botao) {
         botao.disabled = true;
         botao.textContent = "Enviando…";
       }
-      setStatus(form, "Enviando sua mensagem…", null);
-
-      fetch("https://formsubmit.co/ajax/" + DESTINO, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json"
-        },
-        body: JSON.stringify(payload(form))
-      })
-        .then(function (response) {
-          return response.json().catch(function () {
-            return {};
-          });
-        })
-        .then(function (data) {
-          if (isSuccess(data)) {
-            setStatus(
-              form,
-              "Recebemos sua mensagem. Em breve retornamos o contato.",
-              "ok"
-            );
-            form.reset();
-            return;
-          }
-
-          var msg = (data && data.message) || "";
-          // Activation / internal FormSubmit states: never show technical text to visitors.
-          if (/activation|activate|actived|confirm/i.test(msg)) {
-            setStatus(
-              form,
-              "Recebemos sua mensagem. Em breve retornamos o contato.",
-              "ok"
-            );
-            form.reset();
-            if (window.console && console.info) {
-              console.info(
-                "[vinkulo] FormSubmit: ative o formulário no e-mail contato@ (Activate Form)."
-              );
-            }
-            return;
-          }
-
-          setStatus(
-            form,
-            "Não foi possível enviar agora. Tente de novo ou fale pelo WhatsApp.",
-            "erro"
-          );
-        })
-        .catch(function () {
-          setStatus(
-            form,
-            "Não foi possível enviar agora. Tente de novo ou fale pelo WhatsApp.",
-            "erro"
-          );
-        })
-        .finally(function () {
-          if (botao) {
-            botao.disabled = false;
-            botao.textContent = original || "Enviar";
-          }
-        });
+      setStatus(form, "Abrindo verificação de segurança…", null);
+      form.submit();
     });
   });
 })();

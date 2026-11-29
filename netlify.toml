@@ -1,12 +1,10 @@
-[build]
-  publish = "."
-
-[[headers]]
-  for = "/*"
-  [headers.values]
-    X-Frame-Options = "DENY"
-    X-Content-Type-Options = "nosniff"
-    Referrer-Policy = "strict-origin-when-cross-origin"
+# Site está no GitHub Pages + Cloudflare DNS.
+# Headers abaixo não valem no GitHub Pages; configure no Cloudflare
+# (Rules → Transform Rules → Modify Response Header) para /*
+#   X-Frame-Options: DENY
+#   X-Content-Type-Options: nosniff
+#   Referrer-Policy: strict-origin-when-cross-origin
+#   Permissions-Policy: camera=(), microphone=(), geolocation=()
 
 [[redirects]]
   from = "/consultoria"
