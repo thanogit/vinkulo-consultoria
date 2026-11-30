@@ -1032,6 +1032,16 @@ h2.titulo {
   display: grid;
   gap: 1rem;
   margin: 1.5rem 0 0;
+  max-width: 38rem;
+}
+
+.valores .valor {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  min-height: 0;
+  padding: 1.35rem 1.25rem;
 }
 
 .valor h3 {
