@@ -625,13 +625,25 @@ h2.titulo {
   margin: 1.75rem 0 0;
 }
 
+.trilha-dica {
+  margin: 0 0 0.85rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--verde);
+}
+
+.trilha-dica::before {
+  content: "→ ";
+  color: var(--terracota);
+}
+
 .trilha-marcos {
   position: relative;
   display: flex;
-  align-items: center;
-  gap: 0.55rem;
+  align-items: flex-start;
+  gap: 0.45rem;
   margin: 0;
-  padding: 0.35rem 0.15rem 0.85rem;
+  padding: 0.25rem 0.15rem 0.95rem;
   overflow-x: auto;
   scroll-snap-type: x proximity;
   -webkit-overflow-scrolling: touch;
@@ -640,11 +652,10 @@ h2.titulo {
 .trilha-marcos::before {
   content: "";
   position: absolute;
-  top: 50%;
-  left: 1.15rem;
-  right: 1.15rem;
+  top: 1.35rem;
+  left: 1.4rem;
+  right: 1.4rem;
   height: 2px;
-  transform: translateY(calc(-50% - 0.25rem));
   background: var(--trilha-linha);
   pointer-events: none;
 }
@@ -653,13 +664,27 @@ h2.titulo {
   position: relative;
   z-index: 1;
   display: inline-flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  flex: 0 0 auto;
-  width: 2.45rem;
-  height: 2.45rem;
+  gap: 0.45rem;
+  flex: 1 0 auto;
+  width: 5.4rem;
+  min-width: 5.4rem;
   margin: 0;
   padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--verde);
+  cursor: pointer;
+  scroll-snap-align: center;
+}
+
+.trilha-marco-numero {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.55rem;
+  height: 2.55rem;
   border-radius: 50%;
   border: 2px solid var(--terracota);
   background: var(--branco);
@@ -668,23 +693,53 @@ h2.titulo {
   font-size: 1rem;
   font-weight: 600;
   line-height: 1;
-  cursor: pointer;
-  scroll-snap-align: center;
+  box-shadow: 0 0 0 0 rgba(184, 131, 90, 0.35);
   transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease,
     transform 0.25s ease, box-shadow 0.25s ease;
+  animation: trilha-pulso 2.2s ease-in-out infinite;
 }
 
-.trilha-marco:hover,
-.trilha-marco:focus-visible {
+.trilha-marco-rotulo {
+  max-width: 5.4rem;
+  font-family: var(--fonte-corpo);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  color: var(--texto);
+  transition: color 0.25s ease;
+}
+
+.trilha-marco:hover .trilha-marco-numero,
+.trilha-marco:focus-visible .trilha-marco-numero {
   border-color: var(--verde);
-  transform: scale(1.06);
-  box-shadow: 0 6px 16px rgba(61, 77, 44, 0.12);
+  transform: scale(1.08);
+  box-shadow: 0 6px 16px rgba(61, 77, 44, 0.14);
+  animation: none;
 }
 
-.trilha-marco.is-ativo {
+.trilha-marco:hover .trilha-marco-rotulo,
+.trilha-marco:focus-visible .trilha-marco-rotulo,
+.trilha-marco.is-ativo .trilha-marco-rotulo {
+  color: var(--terracota);
+}
+
+.trilha-marco.is-ativo .trilha-marco-numero {
   background: var(--verde);
   border-color: var(--verde);
   color: var(--marfim);
+  animation: none;
+  box-shadow: 0 0 0 4px rgba(61, 77, 44, 0.12);
+}
+
+@keyframes trilha-pulso {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(184, 131, 90, 0.28);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(184, 131, 90, 0);
+  }
 }
 
 .trilha-paineis {
@@ -733,14 +788,25 @@ h2.titulo {
 @media (min-width: 700px) {
   .trilha-marcos {
     justify-content: space-between;
-    gap: 0.75rem;
+    gap: 0.5rem;
     overflow: visible;
-    padding-inline: 0.35rem;
+    padding-inline: 0;
   }
 
   .trilha-marco {
-    width: 2.65rem;
-    height: 2.65rem;
+    width: auto;
+    min-width: 0;
+    flex: 1 1 0;
+  }
+
+  .trilha-marco-numero {
+    width: 2.7rem;
+    height: 2.7rem;
+  }
+
+  .trilha-marco-rotulo {
+    max-width: 6.5rem;
+    font-size: 0.78rem;
   }
 }
 
@@ -1606,6 +1672,7 @@ h2.titulo {
   .valores .valor,
   .situacoes .situacao,
   .trilha-marco,
+  .trilha-marco-numero,
   .trilha-painel,
   .trilha-titulo {
     animation: none;
@@ -1622,8 +1689,8 @@ h2.titulo {
     border-top-color: var(--terracota);
   }
 
-  .trilha-marco:hover,
-  .trilha-marco:focus-visible {
+  .trilha-marco:hover .trilha-marco-numero,
+  .trilha-marco:focus-visible .trilha-marco-numero {
     transform: none;
   }
 
