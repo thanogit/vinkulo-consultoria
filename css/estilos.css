@@ -1478,7 +1478,7 @@ h2.titulo {
   width: max-content;
   gap: 1rem;
   padding: 0.35rem 0 0.85rem;
-  animation: carrossel-fluxo 48s linear infinite;
+  animation: carrossel-fluxo 64s linear infinite;
   will-change: transform;
 }
 
@@ -1495,7 +1495,7 @@ h2.titulo {
 
 .carrossel-item {
   flex: 0 0 auto;
-  width: min(17.5rem, 72vw);
+  width: min(19rem, 78vw);
   margin: 0;
   padding: 1.15rem 1.25rem 1.25rem;
   border: none;
@@ -1505,14 +1505,19 @@ h2.titulo {
   border-left: 2px solid var(--terracota);
 }
 
+.carrossel-item .cabecalho-frente {
+  align-items: center;
+  margin-bottom: 0.65rem;
+}
+
 .carrossel-item .titulo-frente {
-  margin: 0 0 0.45rem;
-  font-size: 1.15rem;
+  margin: 0;
+  font-size: 1.12rem;
 }
 
 .carrossel-item .texto {
   margin: 0;
-  font-size: 0.98rem;
+  font-size: 0.95rem;
 }
 
 @keyframes carrossel-fluxo {
