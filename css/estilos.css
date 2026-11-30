@@ -1217,6 +1217,11 @@ h2.titulo {
   box-shadow: 0 10px 28px rgba(61, 77, 44, 0.14);
 }
 
+.valores .valor:hover h3,
+.situacoes .situacao:hover h3 {
+  color: var(--terracota);
+}
+
 .valor h3,
 .situacao h3 {
   margin: 0 0 0.4rem;
@@ -1224,6 +1229,7 @@ h2.titulo {
   font-size: 1.28rem;
   font-weight: 600;
   color: var(--verde);
+  transition: color 0.25s ease;
 }
 
 .valor p,
