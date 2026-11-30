@@ -694,17 +694,14 @@ h2.titulo {
   font-weight: 600;
   color: var(--verde);
   line-height: 1.3;
+  transition: color 0.25s ease;
 }
 
 .trilha-texto {
-  overflow: hidden;
-  max-height: 0;
-  margin: 0;
-  opacity: 0;
+  margin: 0.55rem 0 0;
   font-size: 0.95rem;
   line-height: 1.55;
   color: var(--texto);
-  transition: max-height 0.3s ease, opacity 0.25s ease, margin 0.25s ease;
 }
 
 .trilha-passo:hover .trilha-marco,
@@ -722,20 +719,9 @@ h2.titulo {
   box-shadow: 0 10px 28px rgba(61, 77, 44, 0.14);
 }
 
-.trilha-passo:hover .trilha-texto,
-.trilha-passo:focus-visible .trilha-texto {
-  max-height: 12rem;
-  margin-top: 0.55rem;
-  opacity: 1;
-}
-
-@media (hover: none) {
-  .trilha-passo:focus .trilha-texto,
-  .trilha-passo:focus-visible .trilha-texto {
-    max-height: 12rem;
-    margin-top: 0.55rem;
-    opacity: 1;
-  }
+.trilha-passo:hover .trilha-titulo,
+.trilha-passo:focus-visible .trilha-titulo {
+  color: var(--terracota);
 }
 
 @media (min-width: 800px) {
@@ -1659,15 +1645,6 @@ h2.titulo {
   .trilha-passo:hover .trilha-marco,
   .trilha-passo:focus-visible .trilha-marco {
     transform: none;
-  }
-
-  .trilha-texto,
-  .trilha-passo:hover .trilha-texto,
-  .trilha-passo:focus-visible .trilha-texto {
-    max-height: none;
-    margin-top: 0.55rem;
-    opacity: 1;
-    transition: none;
   }
 
   .carrossel-trilha {
