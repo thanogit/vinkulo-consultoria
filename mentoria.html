@@ -10,7 +10,7 @@
     />
     <link rel="canonical" href="https://vinkuloconsultoria.com/mentoria.html" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <link rel="stylesheet" href="css/estilos.css?v=30" />
+    <link rel="stylesheet" href="css/estilos.css?v=31" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -241,42 +241,149 @@
           ajustam ao seu objetivo.
         </p>
 
-        <ol class="trilha">
-          <li class="trilha-passo" tabindex="0">
-            <span class="trilha-marco" aria-hidden="true">1</span>
-            <div class="trilha-conteudo">
+        <div class="trilha-stepper" data-trilha-stepper>
+          <div
+            class="trilha-marcos"
+            role="tablist"
+            aria-label="Etapas da mentoria"
+          >
+            <button
+              type="button"
+              class="trilha-marco is-ativo"
+              role="tab"
+              id="trilha-tab-1"
+              aria-selected="true"
+              aria-controls="trilha-painel-1"
+              data-trilha-tab
+            >
+              1
+            </button>
+            <button
+              type="button"
+              class="trilha-marco"
+              role="tab"
+              id="trilha-tab-2"
+              aria-selected="false"
+              aria-controls="trilha-painel-2"
+              tabindex="-1"
+              data-trilha-tab
+            >
+              2
+            </button>
+            <button
+              type="button"
+              class="trilha-marco"
+              role="tab"
+              id="trilha-tab-3"
+              aria-selected="false"
+              aria-controls="trilha-painel-3"
+              tabindex="-1"
+              data-trilha-tab
+            >
+              3
+            </button>
+            <button
+              type="button"
+              class="trilha-marco"
+              role="tab"
+              id="trilha-tab-4"
+              aria-selected="false"
+              aria-controls="trilha-painel-4"
+              tabindex="-1"
+              data-trilha-tab
+            >
+              4
+            </button>
+            <button
+              type="button"
+              class="trilha-marco"
+              role="tab"
+              id="trilha-tab-5"
+              aria-selected="false"
+              aria-controls="trilha-painel-5"
+              tabindex="-1"
+              data-trilha-tab
+            >
+              5
+            </button>
+            <button
+              type="button"
+              class="trilha-marco"
+              role="tab"
+              id="trilha-tab-6"
+              aria-selected="false"
+              aria-controls="trilha-painel-6"
+              tabindex="-1"
+              data-trilha-tab
+            >
+              6
+            </button>
+            <button
+              type="button"
+              class="trilha-marco"
+              role="tab"
+              id="trilha-tab-7"
+              aria-selected="false"
+              aria-controls="trilha-painel-7"
+              tabindex="-1"
+              data-trilha-tab
+            >
+              7
+            </button>
+          </div>
+
+          <div class="trilha-paineis">
+            <article
+              class="trilha-painel is-ativo"
+              role="tabpanel"
+              id="trilha-painel-1"
+              aria-labelledby="trilha-tab-1"
+              data-trilha-painel
+            >
               <h3 class="trilha-titulo">Primeiro vínculo</h3>
               <p class="trilha-texto">
                 Identificação das necessidades, do perfil profissional,
                 alinhamento de expectativas e leitura inicial da trajetória.
               </p>
-            </div>
-          </li>
-          <li class="trilha-passo" tabindex="0">
-            <span class="trilha-marco" aria-hidden="true">2</span>
-            <div class="trilha-conteudo">
+            </article>
+            <article
+              class="trilha-painel"
+              role="tabpanel"
+              id="trilha-painel-2"
+              aria-labelledby="trilha-tab-2"
+              hidden
+              data-trilha-painel
+            >
               <h3 class="trilha-titulo">Leitura de si</h3>
               <p class="trilha-texto">
                 Objetivos, linha do tempo da carreira, análise de forças e
                 lacunas, missão, valores profissionais e pessoais, crenças que
                 travam e padrões que se repetem.
               </p>
-            </div>
-          </li>
-          <li class="trilha-passo" tabindex="0">
-            <span class="trilha-marco" aria-hidden="true">3</span>
-            <div class="trilha-conteudo">
+            </article>
+            <article
+              class="trilha-painel"
+              role="tabpanel"
+              id="trilha-painel-3"
+              aria-labelledby="trilha-tab-3"
+              hidden
+              data-trilha-painel
+            >
               <h3 class="trilha-titulo">Rota de ação</h3>
               <p class="trilha-texto">
                 Desenvolvimento de estratégias, leitura de mercado, networking,
                 negociação salarial e, quando fizer sentido, caminhos de
                 empreendedorismo.
               </p>
-            </div>
-          </li>
-          <li class="trilha-passo" tabindex="0">
-            <span class="trilha-marco" aria-hidden="true">4</span>
-            <div class="trilha-conteudo">
+            </article>
+            <article
+              class="trilha-painel"
+              role="tabpanel"
+              id="trilha-painel-4"
+              aria-labelledby="trilha-tab-4"
+              hidden
+              data-trilha-painel
+            >
               <h3 class="trilha-titulo">Presença profissional</h3>
               <p class="trilha-texto">
                 Posicionamento no LinkedIn e nas redes: como você aparece, o
@@ -284,40 +391,52 @@
                 inclusive quando a recolocação costuma chegar por indicação ou
                 abordagem direta.
               </p>
-            </div>
-          </li>
-          <li class="trilha-passo" tabindex="0">
-            <span class="trilha-marco" aria-hidden="true">5</span>
-            <div class="trilha-conteudo">
+            </article>
+            <article
+              class="trilha-painel"
+              role="tabpanel"
+              id="trilha-painel-5"
+              aria-labelledby="trilha-tab-5"
+              hidden
+              data-trilha-painel
+            >
               <h3 class="trilha-titulo">Postura e movimento</h3>
               <p class="trilha-texto">
                 Preparação para a ação: praticar conversas de valor, pedir o
                 que faz sentido e desenvolver competências, saindo do plano e
                 passando à prática.
               </p>
-            </div>
-          </li>
-          <li class="trilha-passo" tabindex="0">
-            <span class="trilha-marco" aria-hidden="true">6</span>
-            <div class="trilha-conteudo">
+            </article>
+            <article
+              class="trilha-painel"
+              role="tabpanel"
+              id="trilha-painel-6"
+              aria-labelledby="trilha-tab-6"
+              hidden
+              data-trilha-painel
+            >
               <h3 class="trilha-titulo">Aceleração</h3>
               <p class="trilha-texto">
                 Planejamento de carreira no curto prazo e avaliação do que já
                 avançou no percurso.
               </p>
-            </div>
-          </li>
-          <li class="trilha-passo" tabindex="0">
-            <span class="trilha-marco" aria-hidden="true">7</span>
-            <div class="trilha-conteudo">
+            </article>
+            <article
+              class="trilha-painel"
+              role="tabpanel"
+              id="trilha-painel-7"
+              aria-labelledby="trilha-tab-7"
+              hidden
+              data-trilha-painel
+            >
               <h3 class="trilha-titulo">Fechamento</h3>
               <p class="trilha-texto">
                 Expectativas e realizações, autoridade e marketing pessoal,
                 mudança de mindset e próximos passos depois da mentoria.
               </p>
-            </div>
-          </li>
-        </ol>
+            </article>
+          </div>
+        </div>
       </section>
 
       <section class="bloco-contato" id="contato" aria-labelledby="titulo-contato">
@@ -450,6 +569,6 @@
     </a>
 
     <script src="js/contato.js?v=7" defer></script>
-    <script src="js/site.js" defer></script>
+    <script src="js/site.js?v=2" defer></script>
   </body>
 </html>

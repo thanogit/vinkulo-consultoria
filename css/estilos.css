@@ -620,28 +620,33 @@ h2.titulo {
   margin-bottom: 0;
 }
 
-.trilha {
+.trilha-stepper {
   --trilha-linha: rgba(184, 131, 90, 0.45);
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
   margin: 1.75rem 0 0;
-  padding: 0;
-  list-style: none;
 }
 
-.trilha::before {
-  display: none;
-}
-
-.trilha-passo {
+.trilha-marcos {
   position: relative;
   display: flex;
-  flex-direction: column;
-  gap: 0.7rem;
-  min-width: 0;
-  outline: none;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0.35rem 0.15rem 0.85rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+}
+
+.trilha-marcos::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 1.15rem;
+  right: 1.15rem;
+  height: 2px;
+  transform: translateY(calc(-50% - 0.25rem));
+  background: var(--trilha-linha);
+  pointer-events: none;
 }
 
 .trilha-marco {
@@ -650,28 +655,44 @@ h2.titulo {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  align-self: flex-start;
-  width: 2.2rem;
-  height: 2.2rem;
+  flex: 0 0 auto;
+  width: 2.45rem;
+  height: 2.45rem;
+  margin: 0;
+  padding: 0;
   border-radius: 50%;
-  background: var(--branco);
   border: 2px solid var(--terracota);
+  background: var(--branco);
   color: var(--verde);
   font-family: var(--fonte-titulo);
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-weight: 600;
   line-height: 1;
+  cursor: pointer;
+  scroll-snap-align: center;
   transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease,
-    transform 0.25s ease;
+    transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.trilha-conteudo {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-width: 0;
-  min-height: 100%;
-  padding: 0.85rem 0.95rem 1rem;
+.trilha-marco:hover,
+.trilha-marco:focus-visible {
+  border-color: var(--verde);
+  transform: scale(1.06);
+  box-shadow: 0 6px 16px rgba(61, 77, 44, 0.12);
+}
+
+.trilha-marco.is-ativo {
+  background: var(--verde);
+  border-color: var(--verde);
+  color: var(--marfim);
+}
+
+.trilha-paineis {
+  margin-top: 0.35rem;
+}
+
+.trilha-painel {
+  padding: 1.15rem 1.25rem 1.25rem;
   background: var(--branco);
   border-radius: 0.85rem;
   border-top: 3px solid var(--terracota);
@@ -680,10 +701,22 @@ h2.titulo {
     border-top-color 0.25s ease;
 }
 
+.trilha-painel.is-ativo:hover,
+.trilha-painel.is-ativo:focus-within {
+  transform: translateY(-2px);
+  border-top-color: var(--verde);
+  box-shadow: 0 10px 28px rgba(61, 77, 44, 0.14);
+}
+
+.trilha-painel.is-ativo:hover .trilha-titulo,
+.trilha-painel.is-ativo:focus-within .trilha-titulo {
+  color: var(--terracota);
+}
+
 .trilha-titulo {
   margin: 0;
   font-family: var(--fonte-titulo);
-  font-size: 1.08rem;
+  font-size: 1.28rem;
   font-weight: 600;
   color: var(--verde);
   line-height: 1.3;
@@ -691,54 +724,23 @@ h2.titulo {
 }
 
 .trilha-texto {
-  margin: 0.45rem 0 0;
-  font-size: 0.9rem;
-  line-height: 1.5;
+  margin: 0.55rem 0 0;
+  font-size: 0.98rem;
+  line-height: 1.6;
   color: var(--texto);
 }
 
-.trilha-passo:hover .trilha-marco,
-.trilha-passo:focus-visible .trilha-marco {
-  background: var(--verde);
-  border-color: var(--verde);
-  color: var(--marfim);
-  transform: scale(1.06);
-}
-
-.trilha-passo:hover .trilha-conteudo,
-.trilha-passo:focus-visible .trilha-conteudo {
-  transform: translateY(-2px);
-  border-top-color: var(--verde);
-  box-shadow: 0 10px 28px rgba(61, 77, 44, 0.14);
-}
-
-.trilha-passo:hover .trilha-titulo,
-.trilha-passo:focus-visible .trilha-titulo {
-  color: var(--terracota);
-}
-
 @media (min-width: 700px) {
-  .trilha {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1rem 1.1rem;
-  }
-
-  .trilha-passo {
-    flex-direction: row;
-    align-items: stretch;
+  .trilha-marcos {
+    justify-content: space-between;
     gap: 0.75rem;
+    overflow: visible;
+    padding-inline: 0.35rem;
   }
 
   .trilha-marco {
-    align-self: center;
-    width: 2.35rem;
-    height: 2.35rem;
-  }
-}
-
-@media (min-width: 1000px) {
-  .trilha {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 2.65rem;
+    height: 2.65rem;
   }
 }
 
@@ -1604,8 +1606,8 @@ h2.titulo {
   .valores .valor,
   .situacoes .situacao,
   .trilha-marco,
-  .trilha-conteudo,
-  .trilha-texto {
+  .trilha-painel,
+  .trilha-titulo {
     animation: none;
     transition: none;
   }
@@ -1613,15 +1615,15 @@ h2.titulo {
   .caminhos .card--porta:hover,
   .valores .valor:hover,
   .situacoes .situacao:hover,
-  .trilha-passo:hover .trilha-conteudo,
-  .trilha-passo:focus-visible .trilha-conteudo {
+  .trilha-painel.is-ativo:hover,
+  .trilha-painel.is-ativo:focus-within {
     transform: none;
     box-shadow: var(--sombra);
     border-top-color: var(--terracota);
   }
 
-  .trilha-passo:hover .trilha-marco,
-  .trilha-passo:focus-visible .trilha-marco {
+  .trilha-marco:hover,
+  .trilha-marco:focus-visible {
     transform: none;
   }
 
