@@ -909,8 +909,8 @@ h2.titulo {
 .valor-cabecalho {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
-  margin-bottom: 0.45rem;
+  gap: 0.7rem;
+  margin-bottom: 0.5rem;
 }
 
 .valor-cabecalho h3 {
@@ -918,8 +918,8 @@ h2.titulo {
 }
 
 .icone-valor {
-  width: 2.025rem;
-  height: 2.025rem;
+  width: 2.55rem;
+  height: 2.55rem;
   flex-shrink: 0;
   stroke: var(--verde);
   fill: none;
@@ -1033,9 +1033,10 @@ h2.titulo {
 .valores,
 .situacoes {
   display: grid;
-  gap: 1rem;
+  gap: 1.15rem;
   margin: 1.5rem 0 0;
-  max-width: 38rem;
+  width: 100%;
+  max-width: none;
 }
 
 .valores .valor,
@@ -1043,16 +1044,26 @@ h2.titulo {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: auto;
   min-height: 0;
-  padding: 1.35rem 1.25rem;
+  padding: 1.45rem 1.4rem;
+  height: 100%;
+  transition: transform 0.25s ease, box-shadow 0.25s ease,
+    border-top-color 0.25s ease;
+}
+
+.valores .valor:hover,
+.situacoes .situacao:hover {
+  transform: translateY(-4px);
+  border-top-color: var(--verde);
+  box-shadow: 0 10px 28px rgba(61, 77, 44, 0.14);
 }
 
 .valor h3,
 .situacao h3 {
-  margin: 0 0 0.35rem;
+  margin: 0 0 0.4rem;
   font-family: var(--fonte-titulo);
-  font-size: 1.05rem;
+  font-size: 1.28rem;
   font-weight: 600;
   color: var(--verde);
 }
@@ -1066,8 +1077,8 @@ h2.titulo {
 .situacao-cabecalho {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
-  margin-bottom: 0.45rem;
+  gap: 0.7rem;
+  margin-bottom: 0.5rem;
 }
 
 .situacao-cabecalho h3 {
@@ -1075,8 +1086,8 @@ h2.titulo {
 }
 
 .icone-situacao {
-  width: 2.025rem;
-  height: 2.025rem;
+  width: 2.55rem;
+  height: 2.55rem;
   flex-shrink: 0;
   stroke: var(--verde);
   fill: none;
@@ -1459,12 +1470,16 @@ h2.titulo {
 
   .hero--impacto .hero-texto,
   .hero--impacto .hero-foto,
-  .caminhos .card--porta {
+  .caminhos .card--porta,
+  .valores .valor,
+  .situacoes .situacao {
     animation: none;
     transition: none;
   }
 
-  .caminhos .card--porta:hover {
+  .caminhos .card--porta:hover,
+  .valores .valor:hover,
+  .situacoes .situacao:hover {
     transform: none;
     box-shadow: var(--sombra);
     border-top-color: var(--terracota);
