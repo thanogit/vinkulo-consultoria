@@ -10,7 +10,7 @@
     />
     <link rel="canonical" href="https://vinkuloconsultoria.com/" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <link rel="stylesheet" href="css/estilos.css?v=19" />
+    <link rel="stylesheet" href="css/estilos.css?v=23" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -59,6 +59,15 @@
     </header>
 
     <main class="conteudo conteudo--largo">
+      <nav class="indice-pagina" aria-label="Nesta página">
+        <p class="indice-pagina-rotulo">Ir para</p>
+        <ul>
+          <li><a href="#caminhos">Caminhos</a></li>
+          <li><a href="#contato">Contato</a></li>
+          <li><a href="#clientes">Clientes</a></li>
+        </ul>
+      </nav>
+
       <section class="hero hero--impacto" aria-labelledby="titulo-home">
         <div class="hero-texto">
           <h1 class="titulo" id="titulo-home">
@@ -85,7 +94,7 @@
         </figure>
       </section>
 
-      <section class="secao caminhos" aria-labelledby="titulo-caminhos">
+      <section class="secao caminhos" id="caminhos" aria-labelledby="titulo-caminhos">
         <p class="sobretitulo" id="titulo-caminhos">Escolha o caminho</p>
         <h2 class="titulo">Dois públicos, uma mesma escuta</h2>
         <span class="filete" aria-hidden="true"></span>
@@ -134,7 +143,7 @@
         </div>
       </section>
 
-      <section class="bloco-contato" aria-labelledby="titulo-contato-home">
+      <section class="bloco-contato" id="contato" aria-labelledby="titulo-contato-home">
         <p class="sobretitulo" id="titulo-contato-home">Contato</p>
         <h2 class="titulo">Vamos conversar</h2>
         <span class="filete" aria-hidden="true"></span>
@@ -172,7 +181,6 @@
         </div>
 
         <form
-          id="contato"
           class="form-contato"
           method="POST"
           action="https://formsubmit.co/contato@vinkuloconsultoria.com"
@@ -228,7 +236,7 @@
         </form>
       </section>
 
-      <section class="clientes" aria-labelledby="titulo-clientes">
+      <section class="clientes" id="clientes" aria-labelledby="titulo-clientes">
         <p class="sobretitulo" id="titulo-clientes">Clientes</p>
         <span class="filete" aria-hidden="true"></span>
         <ul>

@@ -10,7 +10,7 @@
     />
     <link rel="canonical" href="https://vinkuloconsultoria.com/sobre.html" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <link rel="stylesheet" href="css/estilos.css?v=22" />
+    <link rel="stylesheet" href="css/estilos.css?v=23" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -64,10 +64,19 @@
     </header>
 
     <main class="conteudo conteudo--largo">
+      <nav class="indice-pagina" aria-label="Nesta página">
+        <p class="indice-pagina-rotulo">Ir para</p>
+        <ul>
+          <li><a href="#sobre-mim">Sobre mim</a></li>
+          <li><a href="#valores">Valores</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+
       <h1 class="titulo">Sobre</h1>
       <span class="filete" aria-hidden="true"></span>
 
-      <section class="sobre-intro" aria-labelledby="titulo-thamira">
+      <section class="sobre-intro" id="sobre-mim" aria-labelledby="titulo-thamira">
         <img
           class="foto-circular"
           src="assets/img/thamira-machado.jpg"
@@ -116,7 +125,7 @@
         </div>
       </section>
 
-      <section class="secao" aria-labelledby="titulo-valores">
+      <section class="secao" id="valores" aria-labelledby="titulo-valores">
         <p class="sobretitulo" id="titulo-valores">Valores</p>
         <h2 class="titulo">O que guia a Vínkulo</h2>
         <span class="filete" aria-hidden="true"></span>
@@ -220,7 +229,7 @@
         </div>
       </section>
 
-      <section class="bloco-contato" aria-labelledby="titulo-contato">
+      <section class="bloco-contato" id="contato" aria-labelledby="titulo-contato">
         <p class="sobretitulo" id="titulo-contato">Contato</p>
         <h2 class="titulo">Vamos conversar</h2>
         <span class="filete" aria-hidden="true"></span>
@@ -257,7 +266,6 @@
           </a>
         </div>
         <form
-          id="contato"
           class="form-contato"
           method="POST"
           action="https://formsubmit.co/contato@vinkuloconsultoria.com"

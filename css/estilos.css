@@ -443,7 +443,9 @@ h2.titulo {
 }
 
 .secao[id],
-.bloco-contato[id] {
+.bloco-contato[id],
+.sobre-intro[id],
+.clientes[id] {
   scroll-margin-top: 8.5rem;
 }
 
