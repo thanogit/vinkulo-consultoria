@@ -940,19 +940,49 @@ h2.titulo {
   max-width: none;
 }
 
-.links-sociais {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem 1rem;
-  margin: 1rem 0 0;
+.bio-pessoal {
+  margin: 0.85rem 0 0;
+  padding: 0;
+  border: 0;
 }
 
-.links-sociais a {
+.bio-pessoal p {
+  margin: 0 0 0.85rem;
+  font-family: var(--fonte-titulo);
+  font-size: 1.05rem;
+  font-style: italic;
+  line-height: 1.7;
+  color: var(--texto);
+}
+
+.bio-pessoal p:last-of-type {
+  margin-bottom: 0.75rem;
+}
+
+.bio-pessoal footer {
+  margin: 0;
+  font-style: normal;
+}
+
+.bio-pessoal cite {
+  font-family: var(--fonte-corpo);
+  font-style: normal;
   font-weight: 600;
+  font-size: 0.98rem;
+  color: var(--verde);
+}
+
+.bio-pessoal cite::before {
+  content: "— ";
+  font-weight: 400;
+  color: var(--texto);
+}
+
+.bio-pessoal cite a {
   text-decoration: none;
 }
 
-.links-sociais a:hover {
+.bio-pessoal cite a:hover {
   text-decoration: underline;
   text-decoration-color: var(--terracota);
 }
@@ -1336,6 +1366,31 @@ h2.titulo {
 .rodape-site a {
   font-weight: 600;
   text-decoration: none;
+}
+
+.rodape-redes {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  margin: 0.85rem 0 0;
+}
+
+.rodape-redes a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--verde);
+}
+
+.rodape-redes a:hover {
+  color: var(--terracota);
+}
+
+.icone-linkedin {
+  width: 1.35rem;
+  height: 1.35rem;
+  fill: currentColor;
 }
 
 @media (min-width: 800px) {
