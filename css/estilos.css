@@ -1030,14 +1030,16 @@ h2.titulo {
   margin-top: 0.35rem;
 }
 
-.valores {
+.valores,
+.situacoes {
   display: grid;
   gap: 1rem;
   margin: 1.5rem 0 0;
   max-width: 38rem;
 }
 
-.valores .valor {
+.valores .valor,
+.situacoes .situacao {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -1046,7 +1048,8 @@ h2.titulo {
   padding: 1.35rem 1.25rem;
 }
 
-.valor h3 {
+.valor h3,
+.situacao h3 {
   margin: 0 0 0.35rem;
   font-family: var(--fonte-titulo);
   font-size: 1.05rem;
@@ -1054,9 +1057,30 @@ h2.titulo {
   color: var(--verde);
 }
 
-.valor p {
+.valor p,
+.situacao p {
   margin: 0;
   font-size: 0.98rem;
+}
+
+.situacao-cabecalho {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.45rem;
+}
+
+.situacao-cabecalho h3 {
+  margin: 0;
+}
+
+.icone-situacao {
+  width: 2.025rem;
+  height: 2.025rem;
+  flex-shrink: 0;
+  stroke: var(--verde);
+  fill: none;
+  stroke-width: 2;
 }
 
 .rodape-assinatura,
@@ -1072,7 +1096,8 @@ h2.titulo {
 }
 
 @media (min-width: 700px) {
-  .valores {
+  .valores,
+  .situacoes {
     grid-template-columns: 1fr 1fr;
   }
 }
